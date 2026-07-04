@@ -1,0 +1,17 @@
+# Секреты и локальная конфигурация
+config.toml
+*.local.toml
+
+# Данные времени выполнения: сессия TDLib, аккаунты Delta Chat, SQLite моста
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/

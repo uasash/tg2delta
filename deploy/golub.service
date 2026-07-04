@@ -1,0 +1,23 @@
+# systemd-юнит для relay Golub.
+# Установка (на VPS):
+#   sudo cp deploy/golub.service /etc/systemd/system/
+#   отредактируйте User/WorkingDirectory/ExecStart под свои пути
+#   sudo systemctl daemon-reload && sudo systemctl enable --now golub
+# Перед первым запуском выполните интерактивно: .venv/bin/python -m golub init
+
+[Unit]
+Description=Golub relay (Telegram <-> Delta Chat over email)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=golub
+WorkingDirectory=/opt/golub
+ExecStart=/opt/golub/.venv/bin/python -m golub -c /opt/golub/config.toml run
+Restart=always
+RestartSec=10
+# Данные (сессия TDLib, аккаунты Delta Chat, SQLite) живут в data_dir из config.toml.
+
+[Install]
+WantedBy=multi-user.target
